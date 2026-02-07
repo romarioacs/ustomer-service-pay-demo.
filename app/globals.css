@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f4f5;
+  --foreground: #111827;
+  --surface: #ffffff;
+  --brand: #ffd100;
+  --brand-soft: #fff7cc;
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-space-grotesk);
+}
+
+body {
+  background:
+    radial-gradient(1200px 580px at 0% -10%, #fff8d8 0%, rgba(255, 248, 216, 0) 52%),
+    radial-gradient(900px 440px at 100% 0%, #fffde9 0%, rgba(255, 253, 233, 0) 58%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), sans-serif;
+}
+
+.dashboard-shell {
+  background:
+    radial-gradient(700px 360px at 85% 0%, rgba(255, 209, 0, 0.12) 0%, transparent 65%),
+    radial-gradient(900px 380px at 0% 6%, rgba(255, 209, 0, 0.08) 0%, transparent 68%),
+    var(--background);
+}
+
+.surface-elevated {
+  box-shadow:
+    0 1px 0 rgba(16, 24, 40, 0.02),
+    0 8px 28px rgba(17, 24, 39, 0.05);
+}
+
+.interactive-lift {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.interactive-lift:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(17, 24, 39, 0.08);
+}

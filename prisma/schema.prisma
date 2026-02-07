@@ -1,0 +1,348 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum RoleCode {
+  CSD
+  CSM
+  SUP
+  CLIENT
+}
+
+enum CaseStatus {
+  EN_CURSO
+  BLOQUEADO
+  COMPLETADO
+}
+
+enum StageCode {
+  A
+  B
+  C
+  D
+  E
+  F
+  G
+  H
+  I
+  J
+  K
+  L
+}
+
+enum GateStatus {
+  PENDIENTE
+  OK
+  KO
+  NA
+}
+
+enum Priority {
+  ALTA
+  MEDIA
+  BAJA
+}
+
+enum SlaRisk {
+  BAJO
+  MEDIO
+  ALTO
+}
+
+enum TaskStatus {
+  PENDIENTE
+  EN_PROGRESO
+  COMPLETADA
+  VENCIDA
+}
+
+enum Severity {
+  LOW
+  MED
+  HIGH
+}
+
+enum InteractionChannel {
+  LLAMADA
+  EMAIL
+  WHATSAPP
+  REUNION
+}
+
+enum MessageDirection {
+  INTERNO
+  EXTERNO
+}
+
+enum DocReviewStatus {
+  PENDIENTE
+  APROBADO
+  RECHAZADO
+}
+
+enum OutboxStatus {
+  QUEUED
+  SENT
+  CANCELLED
+}
+
+model Role {
+  id              Int              @id @default(autoincrement())
+  code            RoleCode         @unique
+  label           String
+  users           User[]
+  rolePermissions RolePermission[]
+}
+
+model Permission {
+  id              Int              @id @default(autoincrement())
+  code            String           @unique
+  description     String
+  rolePermissions RolePermission[]
+}
+
+model RolePermission {
+  roleId       Int
+  permissionId Int
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+}
+
+model User {
+  id               String         @id @default(cuid())
+  name             String
+  email            String         @unique
+  password         String
+  roleId           Int
+  role             Role           @relation(fields: [roleId], references: [id])
+  ownedCases       Case[]         @relation("OwnerCases")
+  clientCases      Case[]         @relation("ClientCases")
+  tasks            Task[]         @relation("AssigneeTasks")
+  interactions     Interaction[]  @relation("InteractionAuthor")
+  stageHistory     StageHistory[] @relation("StageChangedBy")
+  caseGatesUpdated CaseGate[]     @relation("CaseGateUpdatedBy")
+  alertsAcked      Alert[]        @relation("AlertAckedBy")
+  documents        Document[]     @relation("DocumentUploadedBy")
+  messages         Message[]      @relation("MessageAuthor")
+  outboxEmails     OutboxEmail[]  @relation("OutboxCreatedBy")
+  notifications    Notification[]
+  auditLogs        AuditLog[]     @relation("AuditByUser")
+  slaConfigs       SlaConfig[]    @relation("SlaUpdatedBy")
+
+  createdAt DateTime @default(now())
+}
+
+model Case {
+  id                   String      @id @default(cuid())
+  code                 String      @unique
+  cliente              String
+  banco                String
+  modalidad            String
+  lvge                 Boolean     @default(false)
+  fv                   Boolean     @default(false)
+  upbcAplica           Boolean     @default(false)
+  integrationRequired  Boolean     @default(false)
+  integrationType      String?
+  installationRequired Boolean     @default(false)
+  numeroSerieRequired  Boolean     @default(false)
+  autBancariaCambios   Boolean     @default(false)
+  crmTraceability      Boolean     @default(true)
+  ownerId              String
+  owner                User        @relation("OwnerCases", fields: [ownerId], references: [id])
+  clientUserId         String?
+  clientUser           User?       @relation("ClientCases", fields: [clientUserId], references: [id])
+  etapa                StageCode   @default(A)
+  status               CaseStatus  @default(EN_CURSO)
+  prioridad            Priority    @default(MEDIA)
+  slaRisk              SlaRisk     @default(BAJO)
+  progress             Int         @default(0)
+  nextAction           String?
+  codigoSip            String?
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
+  wonAt                DateTime?
+
+  stageHistory StageHistory[]
+  caseGates    CaseGate[]
+  tasks        Task[]
+  interactions Interaction[]
+  alerts       Alert[]
+  documents    Document[]
+  messages     Message[]
+  outboxEmails OutboxEmail[]
+  auditLogs    AuditLog[]
+}
+
+model StageHistory {
+  id          String    @id @default(cuid())
+  caseId      String
+  case        Case      @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  fromStage   StageCode
+  toStage     StageCode
+  note        String?
+  changedById String?
+  changedBy   User?     @relation("StageChangedBy", fields: [changedById], references: [id])
+  createdAt   DateTime  @default(now())
+}
+
+model Gate {
+  id          Int        @id @default(autoincrement())
+  code        String     @unique
+  name        String
+  description String?
+  hardStop    Boolean    @default(false)
+  caseGates   CaseGate[]
+}
+
+model CaseGate {
+  id          String      @id @default(cuid())
+  caseId      String
+  gateId      Int
+  status      GateStatus  @default(PENDIENTE)
+  evidence    String?
+  explanation String?
+  updatedById String?
+  updatedBy   User?       @relation("CaseGateUpdatedBy", fields: [updatedById], references: [id])
+  updatedAt   DateTime    @updatedAt
+
+  case Case @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  gate Gate @relation(fields: [gateId], references: [id], onDelete: Cascade)
+
+  @@unique([caseId, gateId])
+}
+
+model Task {
+  id            String     @id @default(cuid())
+  caseId        String
+  case          Case       @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  title         String
+  area          String
+  assigneeId    String?
+  assignee      User?      @relation("AssigneeTasks", fields: [assigneeId], references: [id])
+  dueDate       DateTime?
+  status        TaskStatus @default(PENDIENTE)
+  priority      Priority   @default(MEDIA)
+  autoGenerated Boolean    @default(false)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+model Interaction {
+  id         String             @id @default(cuid())
+  caseId     String
+  case       Case               @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  authorId   String
+  author     User               @relation("InteractionAuthor", fields: [authorId], references: [id])
+  channel    InteractionChannel
+  summary    String
+  outcome    String?
+  nextAction String?
+  createdAt  DateTime           @default(now())
+}
+
+model Alert {
+  id               String    @id @default(cuid())
+  caseId           String
+  case             Case      @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  severity         Severity
+  type             String
+  title            String
+  description      String
+  recommendation   String?
+  acknowledgedAt   DateTime?
+  acknowledgedById String?
+  acknowledgedBy   User?     @relation("AlertAckedBy", fields: [acknowledgedById], references: [id])
+  escalatedAt      DateTime?
+  createdAt        DateTime  @default(now())
+}
+
+model Document {
+  id           String          @id @default(cuid())
+  caseId       String
+  case         Case            @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  stage        StageCode
+  requirementKey String?
+  gateCode       String?
+  type         String
+  version      Int             @default(1)
+  reviewStatus DocReviewStatus @default(PENDIENTE)
+  comment      String?
+  filePath     String?
+  fileName     String
+  uploadedById String
+  uploadedBy   User            @relation("DocumentUploadedBy", fields: [uploadedById], references: [id])
+  createdAt    DateTime        @default(now())
+}
+
+model Message {
+  id        String           @id @default(cuid())
+  caseId    String
+  case      Case             @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User             @relation("MessageAuthor", fields: [authorId], references: [id])
+  direction MessageDirection
+  internal  Boolean          @default(false)
+  body      String
+  createdAt DateTime         @default(now())
+}
+
+model OutboxEmail {
+  id          String      @id @default(cuid())
+  caseId      String
+  case        Case        @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  createdById String
+  createdBy   User        @relation("OutboxCreatedBy", fields: [createdById], references: [id])
+  to          String
+  subject     String
+  body        String
+  template    String?
+  status      OutboxStatus @default(QUEUED)
+  createdAt   DateTime    @default(now())
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  body      String
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation("AuditByUser", fields: [userId], references: [id])
+  caseId    String?
+  case      Case?    @relation(fields: [caseId], references: [id], onDelete: SetNull)
+  entity    String
+  action    String
+  payload   String
+  createdAt DateTime @default(now())
+}
+
+model SlaConfig {
+  id          Int      @id @default(autoincrement())
+  code        String   @unique
+  label       String
+  dayOffset   Int
+  enabled     Boolean  @default(true)
+  updatedById String?
+  updatedBy   User?    @relation("SlaUpdatedBy", fields: [updatedById], references: [id])
+  updatedAt   DateTime @updatedAt
+}
+
+model PresentationNote {
+  id      String   @id @default(cuid())
+  title   String
+  content String
+}

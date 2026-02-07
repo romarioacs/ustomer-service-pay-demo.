@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Kit de Estudio — Análisis de Datos (UD1–UD6)</title>
+<style>
+:root {
+  --bg: #0b1020;
+  --card: rgba(255,255,255,.06);
+  --card2: rgba(255,255,255,.08);
+  --text: rgba(255,255,255,.92);
+  --muted: rgba(255,255,255,.68);
+  --line: rgba(255,255,255,.12);
+  --accent: #2F6FED;
+}
+*{box-sizing:border-box}
+body {
+  margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Noto Sans', Arial, sans-serif;
+  background: radial-gradient(1200px 700px at 10% 0%, rgba(47,111,237,.25), transparent 60%),
+              radial-gradient(900px 600px at 90% 10%, rgba(0,168,150,.18), transparent 55%),
+              var(--bg);
+  color:var(--text);
+}
+a{color:inherit}
+header {
+  position:sticky; top:0; z-index:10;
+  backdrop-filter: blur(10px);
+  background: rgba(11,16,32,.65);
+  border-bottom: 1px solid var(--line);
+}
+.wrap {max-width: 1100px; margin:0 auto; padding: 18px 18px;}
+h1{margin:0; font-size: 22px; letter-spacing:.2px}
+.sub{margin-top:6px; color:var(--muted); font-size: 13px}
+.nav {
+  display:flex; gap:10px; flex-wrap:wrap; margin-top: 14px;
+}
+.chip {
+  padding:8px 10px; border-radius: 999px; border:1px solid var(--line);
+  background: rgba(255,255,255,.04); cursor:pointer; user-select:none;
+  font-size: 13px;
+}
+.chip.active {background: rgba(47,111,237,.20); border-color: rgba(47,111,237,.55)}
+main .section {display:none}
+main .section.active {display:block}
+.grid {
+  display:grid; grid-template-columns: 1.2fr .8fr; gap:14px;
+}
+@media (max-width: 900px) {
+  .grid {grid-template-columns: 1fr;}
+}
+.card {
+  background: var(--card);
+  border:1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px;
+}
+.card h2{margin:0 0 8px 0; font-size: 18px}
+.card h3{margin: 12px 0 8px 0; font-size: 14px; color: rgba(255,255,255,.88)}
+.pills{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+.pill{font-size:12px; padding:5px 8px; border-radius:999px; border:1px solid var(--line); background: rgba(255,255,255,.04); color: var(--muted)}
+ul{margin:8px 0 0 18px}
+li{margin:6px 0}
+.muted{color:var(--muted)}
+.kpi {
+  display:flex; gap:10px; flex-wrap:wrap;
+}
+.kpi .box {
+  flex: 1 1 180px;
+  padding: 12px;
+  border-radius: 16px;
+  border:1px solid var(--line);
+  background: var(--card2);
+}
+.kpi .box .big{font-size: 20px; font-weight: 700}
+.kpi .box .small{font-size: 12px; color: var(--muted)}
+hr{border:none; border-top:1px solid var(--line); margin:14px 0}
+details {
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin: 8px 0;
+}
+summary {cursor:pointer; font-weight: 600}
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:10px 12px; border-radius: 14px;
+  border:1px solid rgba(47,111,237,.55);
+  background: rgba(47,111,237,.18);
+  color: var(--text);
+  cursor:pointer;
+  font-weight: 600;
+}
+.btn.secondary {
+  border-color: var(--line);
+  background: rgba(255,255,255,.05);
+}
+input[type="text"] {
+  width:100%;
+  padding:10px 12px;
+  border-radius: 14px;
+  border:1px solid var(--line);
+  background: rgba(255,255,255,.04);
+  color: var(--text);
+}
+table{width:100%; border-collapse: collapse}
+th,td{padding:10px; border-bottom:1px solid var(--line); vertical-align: top}
+th{text-align:left; color: rgba(255,255,255,.86)}
+.badge {
+  display:inline-block; font-size: 11px; padding: 3px 7px; border-radius: 999px;
+  border:1px solid var(--line); color: var(--muted);
+}
+.small{font-size:12px}
+pre{white-space:pre-wrap; margin:10px 0 0 0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; font-size:12px; color: rgba(255,255,255,.86);}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Kit de Estudio — Análisis de Datos y Toma de Decisiones (UD1–UD6)</h1>
+    <div class="sub">Incluye: resúmenes por unidad, definiciones, checklist de examen, flashcards, simulacro y guion de podcast.</div>
+    <div class="nav" id="nav"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="section active" id="sec-inicio">
+    <div class="grid">
+      <div class="card">
+        <h2>Cómo estudiar con este kit (modo profesor)</h2>
+        <div class="kpi">
+          <div class="box">
+            <div class="big">1) Lee</div>
+            <div class="small">Claves + definiciones (2–3 min)</div>
+          </div>
+          <div class="box">
+            <div class="big">2) Practica</div>
+            <div class="small">Preguntas rápidas + mini-caso (5–7 min)</div>
+          </div>
+          <div class="box">
+            <div class="big">3) Evalúa</div>
+            <div class="small">Simulacro MCQ (10–15 min)</div>
+          </div>
+        </div>
+        <hr/>
+        <h3>Reglas de oro para el examen</h3>
+        <ul>
+          <li><b>Siempre conecta</b> pregunta de negocio → dato → método → decisión → impacto.</li>
+          <li><b>Define términos</b> (BI vs Big Data, Data Warehouse vs Data Lake, KPI vs métrica).</li>
+          <li><b>Justifica</b> (por qué imputas, por qué usas ese gráfico, por qué ese modelo).</li>
+        </ul>
+        <hr/>
+        <button class="btn" onclick="go('sec-simulacro')">Ir al simulacro</button>
+        <button class="btn secondary" onclick="go('sec-podcast')">Ir al podcast</button>
+      </div>
+      <div class="card">
+        <h2>Atajos de repaso (1 minuto)</h2>
+        <div class="pills">
+          <span class="pill">UD1: BI vs Big Data</span>
+          <span class="pill">UD2: EDA</span>
+          <span class="pill">UD3: Dashboard + storytelling</span>
+          <span class="pill">UD4: Regresión / Factorial</span>
+          <span class="pill">UD5: DW vs DL + GDPR</span>
+          <span class="pill">UD6: Métodos + KPI</span>
+        </div>
+        <p class="muted small">Consejo: si tienes poco tiempo, haz UD1→UD2→UD3 primero (base), luego UD5 y UD6, y deja UD4 para cerrar con modelos.</p>
+        <hr/>
+        <h3>Flashcard rápida</h3>
+        <div id="flashcardBox" class="card" style="background:rgba(255,255,255,.05); border:1px dashed var(--line); border-radius:16px; padding:12px;">
+          <div class="badge" id="flashUnit">UD</div>
+          <div style="margin-top:6px; font-weight:700" id="flashTerm">—</div>
+          <div class="muted" style="margin-top:6px" id="flashDef">—</div>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:10px;">
+          <button class="btn secondary" onclick="nextFlash()">Otra tarjeta</button>
+          <button class="btn" onclick="go('sec-glosario')">Buscar en glosario</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-unidades">
+    <div id="unitsContainer"></div>
+  </section>
+
+  <section class="section" id="sec-simulacro">
+    <div class="card">
+      <h2>Simulacro tipo examen (12 preguntas)</h2>
+      <p class="muted">Marca una opción y pulsa “Corregir”. Repite hasta acertar 10/12.</p>
+      <div id="quiz"></div>
+      <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+        <button class="btn" onclick="grade()">Corregir</button>
+        <button class="btn secondary" onclick="resetQuiz()">Reiniciar</button>
+        <span id="score" class="badge"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-podcast">
+    <div class="grid">
+      <div class="card">
+        <h2>Podcast de repaso</h2>
+        <p class="muted">Guion listo para grabar (≈15 min) y abajo el outline por tiempos.</p>
+        <details open>
+          <summary>Guion listo para grabar</summary>
+          <pre># Guion listo para grabar (≈15 min)
+**Título:** Análisis de datos y toma de decisiones — Repaso UD1 a UD6  
+**Objetivo:** Que en 15 minutos recuerdes lo que más suele entrar en examen y cómo aplicarlo.
+
+## 00:00 — Intro
+Hola. En este episodio vamos a repasar las seis unidades de Análisis de datos y toma de decisiones. 
+Mientras escuchas, pausa cuando lo indique y responde mentalmente una pregunta rápida.
+
+## 00:40 — UD1: Datos y decisión
+Idea central: hoy decidimos en un contexto de datos masivos.  
+En BI trabajas sobre todo con **datos estructurados** (tablas, CRM/ERP, SQL) para contestar “¿qué pasó?”.  
+Con Big Data amplías volumen y variedad (incluye **no estructurados** como texto libre, imágenes, vídeo, cookies) y puedes explorar patrones y escenarios: “¿qué podría pasar?”.
+
+Proceso típico de decisión: **definir el problema**, recopilar información, generar alternativas, evaluarlas, elegir, implementar y revisar resultados.  
+**Pausa (5s):** ¿qué ejemplo pondrías de dato no estructurado en tu sector?
+
+## 03:00 — UD2: Exploración de datos (EDA)
+Antes de modelar, entiende los datos. Secuencia de oro: **conocer → limpiar → explorar → (si aplica) inferir**.
+
+- Conocer: tipos de variables, codificación, rangos, unidades.
+- Limpieza: faltantes, duplicados, formatos, coherencia.
+- Faltantes: eliminar o imputar; no es lo mismo media que mediana si hay sesgo.
+- Outliers: detecta (boxplot/IQR, z-score) y decide si es error o señal real.
+
+Inferencia: si quieres hablar de población con una muestra, usas intervalos de confianza y pruebas.  
+**Pausa:** si una variable está muy sesgada, ¿qué imputación simple suele ser mejor que la media?
+
+## 06:00 — UD3: Visualización
+Visualizar sirve para dos cosas: **explorar** y **comunicar**.  
+En exploración: histogramas, dispersión, boxplot.  
+En comunicación: elige el gráfico según audiencia y objetivo; evita escalas confusas.
+
+Dashboard: panel con KPI para seguimiento.  
+Storytelling: contexto → insight → recomendación → impacto medible.  
+**Pausa:** ¿qué gráfico usarías para relación entre dos variables cuantitativas?
+
+## 08:40 — UD4: Predicción
+En incertidumbre, los modelos ayudan a anticipar.  
+Recuerda: **algoritmo** es el procedimiento; **modelo** es la representación que explica o predice.
+
+Regresión múltiple: dependiente continua; interpreta coeficientes y R², revisa residuales y colinealidad.  
+Análisis factorial: reduce muchas variables correlacionadas a pocos factores interpretables.  
+**Pausa:** en regresión múltiple, ¿qué significa “manteniendo lo demás constante”?
+
+## 11:20 — UD5: Infraestructura y datos óptimos
+Sin datos buenos, no hay buenos resultados: “garbage in, garbage out”.  
+Empieza por preguntas de negocio y decide fuentes: internas (ERP/CRM/ventas) y externas (RRSS, estudios, bases públicas, e-commerce).
+
+Arquitectura: recolección, gestión, almacenamiento, análisis; on‑premise o cloud.  
+Data Warehouse: datos estructurados transformados para BI.  
+Data Lake: datos en bruto multi-formato para Big Data/ML.
+
+Ética y GDPR: transparencia, finalidad, minimización, exactitud, seguridad.  
+**Pausa:** ¿qué principio GDPR resume “solo lo necesario”?
+
+## 13:40 — UD6: Métodos para decidir
+Economía del comportamiento: no siempre somos racionales; usamos heurísticas y sufrimos sesgos.  
+Proceso tipo HBR: crear contexto → enmarcar problema → generar alternativas → evaluar → elegir; luego implementar y aprender.
+
+Herramientas: DAFO, matriz de decisiones, árbol de decisión, costo-beneficio, Delphi, Pareto.  
+Métrica vs KPI: KPI está ligado a un objetivo; la métrica es el dato base.
+
+## 15:00 — Cierre
+Si quieres asegurar nota, practica con el simulacro y redacta 2 mini-casos conectando datos → decisión → impacto. Fin.
+</pre>
+        </details>
+      </div>
+      <div class="card">
+        <h2>Outline por tiempos</h2>
+        <div id="podcastOutline"></div>
+        <hr/>
+        <p class="muted small">Tip: grábalo en “nota de voz” y úsalo como repaso caminando o en transporte.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-glosario">
+    <div class="card">
+      <h2>Glosario (buscable)</h2>
+      <input type="text" id="q" placeholder="Busca un término (ej.: Data Lake, KPI, outlier, GDPR)…" oninput="renderGlossary()"/>
+      <div id="glossary"></div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-preguntas">
+    <div class="card">
+      <h2>Banco de preguntas (desarrollo corto)</h2>
+      <p class="muted">Úsalas para practicar redacción profesional: definición → ejemplo → conclusión.</p>
+      <div id="openq"></div>
+    </div>
+  </section>
+
+  <div style="height:30px"></div>
+</main>
+
+<script>
+const DATA = {"units": [{"id": "UD1", "title": "Unidad 1 — Los datos y la toma de decisiones", "essentials": ["La 4ª Revolución Industrial acelera la producción de datos y obliga a integrar datos en la decisión.", "Business Intelligence (BI) suele responder “¿qué ha pasado?” con datos estructurados; Big Data amplía a escenarios/predicción con grandes volúmenes y variedad.", "Datos estructurados: tablas (Excel/SQL), suelen venir de CRM/ERP y fluyen a un Data Warehouse para reporting.", "Datos no estructurados: web/apps/smartphones (texto libre, imágenes, vídeo, cookies). Requieren infra y técnicas (p.ej., NLP).", "Proceso estándar de decisión: identificar problema → recolectar info → alternativas → evaluar → elegir → implementar → evaluar/feedback."], "key_defs": [["Big Data", "Análisis masivo de datos estructurados y no estructurados para extraer valor."], ["Datos estructurados", "Datos con formato fijo (filas/columnas) que facilitan almacenamiento y análisis."], ["Datos no estructurados", "Datos en múltiples formatos sin esquema fijo (imágenes, vídeos, texto libre, etc.)."], ["Data Warehouse", "Almacén central coherente para datos estructurados orientado a BI/reporting."], ["CRM / ERP", "Sistemas internos que capturan datos de clientes y procesos del negocio."]], "exam_focus": ["Diferenciar BI vs Big Data con un ejemplo real (marketing, operaciones, finanzas).", "Ventajas y límites de datos estructurados vs no estructurados.", "Etapas del proceso de toma de decisiones y errores típicos (confundir causa con consecuencia)."], "traps": ["Creer que “más datos” = mejor decisión sin calidad ni contexto.", "Confundir ‘síntoma’ (bajan ventas) con ‘problema raíz’ (comunicación, producto, canal, pricing).", "Usar un gráfico/indicador sin definir la pregunta de negocio."], "mini_case": "Una empresa ve caída de ventas. ¿Qué datos (CRM, web, RRSS) recogerías y cómo decidirías si el problema es precio, producto o canal?"}, {"id": "UD2", "title": "Unidad 2 — Exploración de datos", "essentials": ["Objetivo: entender la base de datos antes de modelar o decidir (EDA).", "Fases típicas: conocer variables/codificación → limpieza (faltantes, atípicos, formatos) → exploración (uni/bi/multi) → inferencia estadística cuando aplica.", "Datos ausentes: eliminar, imputar (media/mediana/moda, modelos) según patrón y riesgo.", "Casos atípicos (outliers): detectar (boxplot, z-score, IQR) y decidir si corregir, excluir o tratar.", "Análisis multivariante: técnicas para relaciones entre muchas variables (regresión, factorial, cluster, discriminante, etc.)."], "key_defs": [["EDA (análisis exploratorio)", "Análisis inicial para encontrar patrones, errores y preguntas útiles antes de modelar."], ["Dato ausente", "Valor faltante en una variable (MCAR/MAR/MNAR) que puede sesgar análisis si no se trata."], ["Outlier", "Observación extrema que puede ser error, evento real o subpoblación."], ["Inferencia estadística", "Conclusiones sobre población a partir de una muestra (estimación, IC, pruebas)."], ["Estandarización", "Transformar variables a escala comparable (p.ej., z-score) para técnicas sensibles a escala."]], "exam_focus": ["Explicar cómo tratar faltantes y justificar la decisión.", "Diferenciar estadística descriptiva vs inferencial con un ejemplo.", "Elegir una técnica multivariante según objetivo (reducir dimensiones, predecir, segmentar)."], "traps": ["Imputar sin revisar distribución (media en datos sesgados).", "Eliminar outliers ‘porque sí’ y perder señales importantes.", "Hacer pruebas de hipótesis sin revisar supuestos (normalidad/independencia)."], "mini_case": "Tienes un dataset de e-commerce con visitas, carrito, compras y tiempo en página. Hay faltantes en 'tiempo' y outliers en 'importe'. ¿Qué harías paso a paso?"}, {"id": "UD3", "title": "Unidad 3 — Visualización de datos", "essentials": ["La visualización sirve para explorar (entender variables) y para comunicar (decidir).", "Exploración: histogramas, polígonos de frecuencia, dispersión, barras y boxplot ayudan a ver distribución y relaciones.", "Presentación: gráficos como sectores/anillos u ojivas pueden apoyar storytelling orientado a audiencia y objetivo.", "Dashboard: monitoriza KPI/métricas clave del negocio para seguimiento continuo.", "Storytelling: convertir hallazgos en narrativa: contexto → insight → recomendación → impacto."], "key_defs": [["Dashboard", "Panel visual que monitoriza y muestra KPI/métricas clave."], ["Storytelling", "Técnica para comunicar datos con estructura narrativa persuasiva."], ["Cuartiles", "Valores que dividen datos ordenados en 4 partes (25%, 50%, 75%)."], ["Insight", "Hallazgo no obvio que cambia la comprensión o la acción."], ["Frecuencia", "Número de veces que se repite un valor en una muestra."]], "exam_focus": ["Elegir el gráfico correcto según tipo de variable y objetivo (explorar vs presentar).", "Diferenciar métricas vs KPI y reflejarlo en un dashboard.", "Explicar un insight y traducirlo a acción (recomendación)."], "traps": ["Usar pie charts con demasiadas categorías.", "No indicar unidades/escala y provocar malas decisiones.", "Confundir correlación con causalidad en un scatter."], "mini_case": "Te piden un dashboard semanal para marketing: tráfico, conversión, ROI. ¿Qué KPI pondrías arriba y qué gráficos usarías?"}, {"id": "UD4", "title": "Unidad 4 — Predicción de datos", "essentials": ["En incertidumbre (riesgo/incertidumbre) los algoritmos ayudan a aportar información y anticipar escenarios.", "Marco VUCA y BANI como contextos modernos donde decidir requiere datos y modelos.", "Algoritmo vs modelo: el algoritmo es el procedimiento; el modelo representa relaciones/estructura para explicar o predecir.", "Regresión múltiple: predice una variable continua con varias variables explicativas; interpreta coeficientes y R².", "Análisis factorial: reduce dimensiones identificando factores latentes a partir de correlaciones."], "key_defs": [["VUCA", "Entorno Volátil, Incierto, Complejo y Ambiguo."], ["BANI", "Entorno Frágil, Ansioso, No lineal e Incomprensible."], ["Regresión múltiple", "Modelo lineal con múltiples predictores para estimar una variable dependiente continua."], ["R²", "Proporción de varianza explicada por el modelo (no implica causalidad)."], ["Análisis factorial", "Técnica de reducción de variables mediante factores subyacentes."]], "exam_focus": ["Distinguir cuándo usar regresión vs clasificación (dependiente continua vs categórica).", "Interpretar coeficientes (signo, magnitud) y evaluar ajuste (R², residuales).", "Explicar para qué sirve el análisis factorial y cómo se interpreta una matriz de cargas."], "traps": ["Sobreajuste por meter demasiados predictores sin validación.", "Multicolinealidad (predictores muy correlacionados) distorsionando coeficientes.", "Pensar que un R² alto garantiza buena predicción fuera de muestra."], "mini_case": "Quieres predecir ventas mensuales con inversión en ads, precio, stock y estacionalidad. ¿Cómo planteas una regresión múltiple y qué revisarías?"}, {"id": "UD5", "title": "Unidad 5 — Infraestructura de los datos", "essentials": ["Antes de modelar: define preguntas de negocio → variables necesarias → fuentes de datos → infra/seguridad → output.", "Fuentes internas típicas: ERP, CRM, registros de ventas; externas: RRSS, estudios/encuestas, bases públicas, e-commerce.", "Arquitectura de datos: sistema para recolección, gestión, almacenamiento y análisis; puede ser on‑premise o cloud.", "Data Warehouse: datos estructurados procesados y listos para BI; Data Lake: repositorio flexible para datos en bruto (incluye no estructurados) útil para Big Data/ML.", "Datos óptimos: calidad del dato (completos, exactos, actualizados, consistentes) + ética + GDPR."], "key_defs": [["Arquitectura de datos", "Diseño del sistema de recolección, gestión, almacenamiento y análisis de datos."], ["On‑premise / Cloud", "Infra en la empresa vs en la nube."], ["Data Lake", "Almacenamiento flexible para datos en su forma original, multi-formato."], ["NoSQL", "Familia de bases para datos no estructurados/semiestructurados, más flexible que SQL."], ["GDPR", "Reglamento UE que define cómo tratar y proteger datos personales."]], "exam_focus": ["Comparar Data Warehouse vs Data Lake con un caso de uso.", "Explicar “garbage in, garbage out” ligado a calidad del dato.", "Principios clave de GDPR y su impacto en analítica."], "traps": ["Montar infraestructura sin alinear a preguntas de negocio.", "Ignorar gobierno, roles y cultura de datos.", "No incorporar privacidad por diseño (privacy by design) desde el inicio."], "mini_case": "Una startup quiere pasar de Excel a una arquitectura escalable. ¿Cuándo usarías Data Warehouse, Data Lake o ambos?"}, {"id": "UD6", "title": "Unidad 6 — Herramientas y métodos para la toma de decisiones", "essentials": ["Economía del comportamiento: decisiones influidas por factores psicológicos; Kahneman/Tversky proponen sistema rápido vs lento.", "Nudge (Thaler): pequeños empujones que guían decisiones sin quitar libertad.", "Proceso HBR en 5 fases: crear contexto → enmarcar problema → generar alternativas (brainstorming) → evaluar → elegir; luego implementar y evaluar feedback.", "Métodos: DAFO, matriz de decisiones, árbol de decisión, costo-beneficio, Delphi, Pareto (80/20).", "Métricas vs KPI: la métrica es dato crudo; KPI está ligado a objetivo. CSF: factor crítico que debe funcionar para éxito."], "key_defs": [["Heurística", "Atajo mental para decidir rápido; puede generar sesgos."], ["Nudge", "Intervención ligera que orienta decisiones sin coacción."], ["KPI", "Indicador clave ligado a objetivos; combina métricas para medir éxito/fracaso."], ["CSF", "Critical Success Factor: condición imprescindible para el éxito."], ["Programación lineal", "Optimización de una función (max/min) con restricciones; puede resolverse con Solver."]], "exam_focus": ["Aplicar 2–3 métodos (DAFO/matriz/árbol) a un caso y justificar.", "Diferenciar métrica vs KPI con ejemplos.", "Plantear un problema de programación lineal (función objetivo + restricciones)."], "traps": ["Elegir KPI que no están conectados a un objetivo.", "Confundir consenso con ‘que todos estén felices’ (lo clave es alineamiento con criterios).", "Optimizar (programación lineal) con datos inciertos sin validar supuestos."], "mini_case": "Debes decidir abrir una nueva sede. Aplica DAFO + matriz de decisiones + un KPI de éxito del primer trimestre."}], "mcq": [{"unit": "UD1", "q": "En el enfoque tradicional de BI, ¿qué tipo de pregunta se responde principalmente?", "options": ["¿Qué ha pasado?", "¿Qué pasará exactamente mañana?", "¿Por qué somos irracionales?", "¿Cuál es el mejor algoritmo de IA?"], "correct": 0, "exp": "BI suele enfocarse en reporting histórico: describir lo ocurrido."}, {"unit": "UD1", "q": "¿Cuál es un ejemplo de dato no estructurado?", "options": ["Tabla SQL de ventas", "Excel con inventario", "Vídeo de una review de cliente", "CSV de leads"], "correct": 2, "exp": "Vídeos/imágenes/texto libre suelen ser no estructurados."}, {"unit": "UD2", "q": "Si una variable está muy sesgada, ¿qué imputación simple suele ser más robusta que la media?", "options": ["Mediana", "Media", "Multiplicar por 2", "Eliminar toda la columna"], "correct": 0, "exp": "La mediana es menos sensible a extremos."}, {"unit": "UD2", "q": "Un boxplot es especialmente útil para:", "options": ["Detectar outliers y comparar distribuciones", "Calcular un p‑valor", "Entrenar una red neuronal", "Guardar datos en un Data Lake"], "correct": 0, "exp": "Boxplot muestra mediana, cuartiles y extremos."}, {"unit": "UD3", "q": "Un dashboard sirve principalmente para:", "options": ["Monitorizar KPI y métricas clave", "Reemplazar la recolección de datos", "Eliminar sesgos cognitivos", "Garantizar causalidad"], "correct": 0, "exp": "Dashboard = panel de seguimiento."}, {"unit": "UD3", "q": "¿Qué gráfico es típico para ver relación entre dos variables cuantitativas?", "options": ["Dispersión (scatter)", "Sectores (pie)", "Barras apiladas sin ejes", "Nube de palabras"], "correct": 0, "exp": "Scatter muestra relación X-Y."}, {"unit": "UD4", "q": "La regresión múltiple se usa cuando la variable dependiente es:", "options": ["Continua/numérica", "Texto libre", "Categoría binaria siempre", "Un identificador"], "correct": 0, "exp": "Regresión (lineal) para dependiente continua."}, {"unit": "UD4", "q": "El análisis factorial se usa para:", "options": ["Reducir dimensiones y agrupar variables correlacionadas", "Optimizar con restricciones", "Crear un Data Warehouse", "Medir sesgos"], "correct": 0, "exp": "Factorial identifica factores latentes."}, {"unit": "UD5", "q": "¿Qué describe mejor un Data Lake?", "options": ["Datos en bruto, multi-formato y escalable", "Solo tablas limpias para BI", "Solo datos de CRM", "Solo en on‑premise"], "correct": 0, "exp": "Data Lake almacena datos en forma original."}, {"unit": "UD5", "q": "‘Minimización de datos’ en GDPR significa:", "options": ["Recoger solo datos necesarios para el fin declarado", "Guardar datos para siempre", "Vender datos a terceros", "Hacer más dashboards"], "correct": 0, "exp": "Principio de limitar a lo necesario."}, {"unit": "UD6", "q": "¿Cuál es un método para priorizar causas según el principio 80/20?", "options": ["Pareto", "DAFO", "Delphi", "Brainstorming"], "correct": 0, "exp": "Pareto identifica pocas causas con gran efecto."}, {"unit": "UD6", "q": "Un KPI se diferencia de una métrica porque:", "options": ["Está ligado directamente a un objetivo del negocio", "Siempre es un número más grande", "No puede cambiar", "Es solo cualitativo"], "correct": 0, "exp": "KPI mide avance hacia objetivo; métrica es valor crudo."}], "open_questions": [{"unit": "UD1", "q": "BI y Big Data no compiten: ¿qué pregunta responde típicamente BI y cuál Big Data?", "a": "BI suele responder “¿qué ha pasado?” (reporting histórico) con datos estructurados; Big Data amplía a gran volumen/variedad para explorar, simular escenarios y apoyar predicción (“¿qué podría pasar?”)."}, {"unit": "UD1", "q": "Da 2 ventajas de datos estructurados y 2 retos de los no estructurados.", "a": "Estructurados: facilidad de uso/consulta (SQL), almacenamiento eficiente y escalable; No estructurados: heterogeneidad de formatos y necesidad de infra/bases especializadas (NoSQL) y técnicas avanzadas (p.ej., NLP/visión)."}, {"unit": "UD1", "q": "Ordena las fases típicas de toma de decisiones.", "a": "Identificar problema → recolectar información → analizar alternativas → evaluar alternativas → seleccionar → implementar → evaluar/retroalimentar."}, {"unit": "UD2", "q": "¿Por qué es peligroso imputar con la media sin mirar la distribución?", "a": "Si la variable está sesgada o con outliers, la media se desplaza y la imputación distorsiona la distribución y métricas; suele ser mejor mediana o imputación modelada según contexto."}, {"unit": "UD2", "q": "Define outlier y di 2 formas sencillas de detectarlo.", "a": "Observación extrema; se detecta con boxplot/IQR (valores fuera de 1.5*IQR) o con z-score (|z| grande), además de inspección por scatter."}, {"unit": "UD2", "q": "Diferencia descriptiva vs inferencial en una frase.", "a": "Descriptiva resume lo observado en la muestra; inferencial generaliza a la población cuantificando incertidumbre (IC/pruebas)."}, {"unit": "UD3", "q": "¿Cuándo usarías un boxplot y qué te muestra?", "a": "Para comparar distribución y detectar outliers; muestra mediana, cuartiles y valores extremos."}, {"unit": "UD3", "q": "Define dashboard y explica para qué sirve en gestión.", "a": "Panel visual que monitoriza KPI/métricas clave; sirve para seguimiento continuo y toma de decisiones rápidas."}, {"unit": "UD3", "q": "Storytelling con datos: escribe la estructura mínima en 4 pasos.", "a": "Contexto → hallazgo/insight → recomendación → impacto/acción esperada (y cómo se medirá)."}, {"unit": "UD4", "q": "¿Qué diferencia hay entre algoritmo y modelo?", "a": "Algoritmo: procedimiento para transformar entradas en salidas; Modelo: representación de la realidad/relación entre variables usada para explicar o predecir."}, {"unit": "UD4", "q": "En regresión múltiple, ¿qué interpreta el coeficiente β de un predictor?", "a": "El cambio esperado en la variable dependiente por un incremento de 1 unidad en ese predictor, manteniendo los demás constantes."}, {"unit": "UD4", "q": "¿Para qué sirve el análisis factorial?", "a": "Para reducir muchas variables correlacionadas a pocos factores latentes, simplificando interpretación y posteriores modelos."}, {"unit": "UD5", "q": "Explica Data Warehouse vs Data Lake con una frase cada uno.", "a": "Data Warehouse: almacén de datos estructurados ya limpios/transformados para BI; Data Lake: repositorio flexible de datos en bruto (estructurados y no) para Big Data/ML."}, {"unit": "UD5", "q": "¿Qué significa ‘garbage in, garbage out’ en analítica?", "a": "Que si la calidad de los datos de entrada es mala (incompletos, inexactos, etc.), los resultados serán poco fiables aunque el modelo sea sofisticado."}, {"unit": "UD5", "q": "Nombra 3 principios de GDPR relevantes para analítica.", "a": "Legalidad/equidad/transparencia; limitación de finalidad; minimización de datos; exactitud; limitación del almacenamiento; integridad/confidencialidad; responsabilidad proactiva."}, {"unit": "UD6", "q": "Economía del comportamiento vs economía clásica: diferencia clave.", "a": "La clásica asume racionalidad y decisiones óptimas; la del comportamiento reconoce influencia psicológica/social (sesgos y heurísticas)."}, {"unit": "UD6", "q": "KPI vs métrica: ejemplo sencillo.", "a": "Métrica: visitas web. KPI: tasa de conversión (compras/visitas) ligada a objetivo de ventas."}, {"unit": "UD6", "q": "Enumera 5 fases del proceso HBR de decisión.", "a": "Crear contexto para el éxito; enmarcar el problema; generar alternativas; evaluar alternativas; elegir la mejor alternativa (y luego implementar y evaluar)."}], "glossary": [{"term": "Análisis factorial", "def": "Técnica de reducción de variables mediante factores subyacentes."}, {"term": "Arquitectura de datos", "def": "Diseño del sistema de recolección, gestión, almacenamiento y análisis de datos."}, {"term": "BANI", "def": "Entorno Frágil, Ansioso, No lineal e Incomprensible."}, {"term": "Big Data", "def": "Análisis masivo de datos estructurados y no estructurados para extraer valor."}, {"term": "Business Intelligence (BI)", "def": "Conjunto de procesos/herramientas para reporting y análisis histórico del negocio, típicamente con datos estructurados."}, {"term": "CRM / ERP", "def": "Sistemas internos que capturan datos de clientes y procesos del negocio."}, {"term": "CSF", "def": "Critical Success Factor: condición imprescindible para el éxito."}, {"term": "Cuartiles", "def": "Valores que dividen datos ordenados en 4 partes (25%, 50%, 75%)."}, {"term": "Cultura de datos", "def": "Prácticas y capacitación para que la organización decida con base en datos."}, {"term": "Dashboard", "def": "Panel visual que monitoriza y muestra KPI/métricas clave."}, {"term": "Data Lake", "def": "Almacenamiento flexible para datos en su forma original, multi-formato."}, {"term": "Data Warehouse", "def": "Almacén central coherente para datos estructurados orientado a BI/reporting."}, {"term": "Dato ausente", "def": "Valor faltante en una variable (MCAR/MAR/MNAR) que puede sesgar análisis si no se trata."}, {"term": "Datos estructurados", "def": "Datos con formato fijo (filas/columnas) que facilitan almacenamiento y análisis."}, {"term": "Datos no estructurados", "def": "Datos en múltiples formatos sin esquema fijo (imágenes, vídeos, texto libre, etc.)."}, {"term": "Ecosistema de datos", "def": "Combinación de infraestructura, herramientas y aplicaciones para recopilar, almacenar, procesar y analizar datos."}, {"term": "EDA (análisis exploratorio)", "def": "Análisis inicial para encontrar patrones, errores y preguntas útiles antes de modelar."}, {"term": "Estandarización", "def": "Transformar variables a escala comparable (p.ej., z-score) para técnicas sensibles a escala."}, {"term": "Frecuencia", "def": "Número de veces que se repite un valor en una muestra."}, {"term": "GDPR", "def": "Reglamento UE que define cómo tratar y proteger datos personales."}, {"term": "Heurística", "def": "Atajo mental para decidir rápido; puede generar sesgos."}, {"term": "Inferencia estadística", "def": "Conclusiones sobre población a partir de una muestra (estimación, IC, pruebas)."}, {"term": "Insight", "def": "Hallazgo no obvio que cambia la comprensión o la acción."}, {"term": "KPI", "def": "Indicador clave ligado a objetivos; combina métricas para medir éxito/fracaso."}, {"term": "NLP", "def": "Procesamiento de lenguaje natural: técnicas para analizar texto y lenguaje humano."}, {"term": "NoSQL", "def": "Familia de bases para datos no estructurados/semiestructurados, más flexible que SQL."}, {"term": "Nudge", "def": "Intervención ligera que orienta decisiones sin coacción."}, {"term": "On‑premise / Cloud", "def": "Infra en la empresa vs en la nube."}, {"term": "Outlier", "def": "Observación extrema que puede ser error, evento real o subpoblación."}, {"term": "Pareto (80/20)", "def": "Regla práctica: una minoría de causas explica gran parte del efecto."}, {"term": "Programación lineal", "def": "Optimización de una función (max/min) con restricciones; puede resolverse con Solver."}, {"term": "Regresión múltiple", "def": "Modelo lineal con múltiples predictores para estimar una variable dependiente continua."}, {"term": "R²", "def": "Proporción de varianza explicada por el modelo (no implica causalidad)."}, {"term": "SQL", "def": "Lenguaje de consulta estructurado para bases de datos relacionales."}, {"term": "Storytelling", "def": "Técnica para comunicar datos con estructura narrativa persuasiva."}, {"term": "VUCA", "def": "Entorno Volátil, Incierto, Complejo y Ambiguo."}], "podcast_outline": {"title": "Podcast de repaso — Análisis de Datos y Toma de Decisiones (UD1–UD6)", "duration": "~22 min", "segments": [{"t": "00:00", "topic": "Intro", "notes": "Qué vas a aprender y cómo usar el episodio (escucha + pausa para responder preguntas rápidas)."}, {"t": "01:00", "topic": "UD1 Datos y decisión", "notes": "BI vs Big Data; datos estructurados vs no; proceso de decisión y error causa vs consecuencia."}, {"t": "05:00", "topic": "UD2 Exploración de datos", "notes": "EDA: conocer → limpiar → explorar; faltantes; outliers; descriptiva vs inferencial; multivariante."}, {"t": "09:30", "topic": "UD3 Visualización", "notes": "Explorar vs comunicar; elegir gráficos; dashboard; storytelling; 3 reglas de oro."}, {"t": "13:00", "topic": "UD4 Predicción", "notes": "VUCA/BANI; algoritmo vs modelo; regresión múltiple; factorial; riesgos (sobreajuste, colinealidad)."}, {"t": "17:00", "topic": "UD5 Infraestructura", "notes": "Fuentes internas/externas; arquitectura; DW vs DL; calidad del dato; ética + GDPR."}, {"t": "20:00", "topic": "UD6 Decidir mejor", "notes": "Economía del comportamiento; proceso HBR; métodos (DAFO, matriz, árbol, costo-beneficio, Delphi, Pareto); KPI vs métricas; programación lineal."}, {"t": "22:00", "topic": "Cierre", "notes": "Checklist final + cómo practicar con el simulacro."}]}};
+
+const NAV = [
+  ["Inicio", "sec-inicio"],
+  ["Unidades (UD1–UD6)", "sec-unidades"],
+  ["Simulacro", "sec-simulacro"],
+  ["Podcast", "sec-podcast"],
+  ["Glosario", "sec-glosario"],
+  ["Preguntas", "sec-preguntas"]
+];
+
+function go(id){
+  document.querySelectorAll('main .section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  const chip = document.querySelector(`.chip[data-target="${id}"]`);
+  if (chip) chip.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function renderNav(){
+  const nav = document.getElementById('nav');
+  nav.innerHTML = NAV.map(([label,id],i)=>`<div class="chip ${i===0?'active':''}" data-target="${id}" onclick="go('${id}')">${label}</div>`).join('');
+}
+
+function renderUnits(){
+  const el = document.getElementById('unitsContainer');
+  el.innerHTML = DATA.units.map(u => `
+    <div class="card" style="margin-bottom:14px;">
+      <div class="pills">
+        <span class="pill">${u.id}</span>
+        <span class="pill">${u.title.split('—')[1].trim()}</span>
+      </div>
+      <h2>${u.title}</h2>
+      <div class="grid">
+        <div class="card" style="margin:0; background:rgba(255,255,255,.04);">
+          <h3>Lo esencial (para memorizar)</h3>
+          <ul>${u.essentials.map(x=>`<li>${x}</li>`).join('')}</ul>
+          <h3>Checklist de examen</h3>
+          <ul>${u.exam_focus.map(x=>`<li>${x}</li>`).join('')}</ul>
+        </div>
+        <div class="card" style="margin:0; background:rgba(255,255,255,.04);">
+          <h3>Definiciones que caen</h3>
+          <ul>${u.key_defs.map(([k,v])=>`<li><b>${k}:</b> <span class="muted">${v}</span></li>`).join('')}</ul>
+          <h3>Trampas típicas</h3>
+          <ul>${u.traps.map(t=>`<li>${t}</li>`).join('')}</ul>
+        </div>
+      </div>
+      <details>
+        <summary>Mini-caso de práctica</summary>
+        <div style="margin-top:10px;">${u.mini_case}</div>
+      </details>
+    </div>
+  `).join('');
+}
+
+function renderQuiz(){
+  const el = document.getElementById('quiz');
+  el.innerHTML = DATA.mcq.map((q,i)=>`
+    <div class="card" style="margin:12px 0; background:rgba(255,255,255,.04);">
+      <div class="badge">${q.unit}</div>
+      <div style="margin-top:8px; font-weight:700;">${i+1}) ${q.q}</div>
+      <div style="margin-top:10px;">
+        ${q.options.map((opt,j)=>`
+          <label style="display:block; margin:8px 0; cursor:pointer;">
+            <input type="radio" name="q${i}" value="${j}"/> 
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+      </div>
+      <details>
+        <summary>Ver explicación</summary>
+        <div class="muted" style="margin-top:10px;">${q.exp}</div>
+      </details>
+    </div>
+  `).join('');
+}
+
+function grade(){
+  let score = 0;
+  DATA.mcq.forEach((q,i)=>{
+    const checked = document.querySelector(`input[name="q${i}"]:checked`);
+    if (checked && Number(checked.value) === q.correct) score += 1;
+  });
+  const s = document.getElementById('score');
+  s.textContent = `Resultado: ${score} / ${DATA.mcq.length}`;
+}
+
+function resetQuiz(){
+  document.querySelectorAll('#quiz input[type="radio"]').forEach(i=>i.checked=false);
+  document.getElementById('score').textContent = '';
+}
+
+function renderPodcastOutline(){
+  const el = document.getElementById('podcastOutline');
+  el.innerHTML = `
+    <div class="badge">Duración: ${DATA.podcast_outline.duration}</div>
+    <table style="margin-top:10px">
+      <thead><tr><th>Tiempo</th><th>Sección</th><th>Notas</th></tr></thead>
+      <tbody>
+        ${DATA.podcast_outline.segments.map(s=>`
+          <tr><td style="white-space:nowrap">${s.t}</td><td><b>${s.topic}</b></td><td class="muted">${s.notes}</td></tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function renderGlossary(){
+  const q = (document.getElementById('q').value || '').toLowerCase().trim();
+  const el = document.getElementById('glossary');
+  const items = DATA.glossary.filter(x => !q || x.term.toLowerCase().includes(q) || x.def.toLowerCase().includes(q));
+  el.innerHTML = `
+    <div class="muted small" style="margin:10px 0;">Mostrando ${items.length} términos</div>
+    <table>
+      <thead><tr><th>Término</th><th>Definición</th></tr></thead>
+      <tbody>
+        ${items.map(x=>`<tr><td><b>${x.term}</b></td><td class="muted">${x.def}</td></tr>`).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function renderOpenQ(){
+  const el = document.getElementById('openq');
+  const grouped = {};
+  DATA.open_questions.forEach(q=>{(grouped[q.unit]=grouped[q.unit]||[]).push(q);});
+  el.innerHTML = Object.keys(grouped).map(unit => `
+    <details open>
+      <summary>${unit} — Preguntas (con respuesta modelo)</summary>
+      <div style="margin-top:10px">
+        ${grouped[unit].map(x=>`
+          <details>
+            <summary>${x.q}</summary>
+            <div class="muted" style="margin-top:10px">${x.a}</div>
+          </details>
+        `).join('')}
+      </div>
+    </details>
+  `).join('');
+}
+
+let flashcards = [];
+function buildFlashcards(){
+  flashcards = [];
+  DATA.units.forEach(u=>{
+    u.key_defs.forEach(kv=>flashcards.push({unit:u.id, term:kv[0], def:kv[1]}));
+    u.exam_focus.slice(0,2).forEach((x,i)=>flashcards.push({unit:u.id, term:`Enfoque ${i+1}`, def:x}));
+  });
+}
+
+function nextFlash(){
+  if (!flashcards.length) buildFlashcards();
+  const card = flashcards[Math.floor(Math.random()*flashcards.length)];
+  document.getElementById('flashUnit').textContent = card.unit;
+  document.getElementById('flashTerm').textContent = card.term;
+  document.getElementById('flashDef').textContent = card.def;
+}
+
+renderNav();
+renderUnits();
+renderQuiz();
+renderPodcastOutline();
+renderGlossary();
+renderOpenQ();
+buildFlashcards();
+nextFlash();
+</script>
+</body>
+</html>
